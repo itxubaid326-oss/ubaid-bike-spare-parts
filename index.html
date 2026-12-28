@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubaid Bike Spare Parts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+header{text-align:center;background:#e50914;padding:22px 8px}
+header h1{font-size:26px;margin:5px}
+nav{background:#222;padding:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+nav a{color:white;text-decoration:none;background:#444;padding:10px;border-radius:6px}
+.hero{text-align:center;padding:35px 12px;background:linear-gradient(130deg,#222,#800000)}
+.hero h2{color:#ffdf00;font-size:28px}
+.btn{background:#e50914;color:white;padding:12px 18px;border:0;border-radius:7px;text-decoration:none;display:inline-block;margin:5px;cursor:pointer}
+.green{background:#159447}
+section{padding:22px 12px}
+h2.title{text-align:center;color:#ffdf00}
+.categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.category,.card{background:#292929;padding:14px;text-align:center;border-radius:10px;border:1px solid #555}
+.category{cursor:pointer}
+.pic{font-size:42px}
+.card h3{font-size:16px}
+.price{color:#ffdf00;font-weight:bold}
+.search,input,select,textarea{width:100%;padding:12px;margin:7px 0;border-radius:6px;border:1px solid #777;font-size:15px}
+.search{max-width:500px;display:block;margin:15px auto}
+.form{max-width:550px;margin:auto;background:#242424;padding:18px;border-radius:12px}
+textarea{height:85px}
+.preview{max-width:100%;max-height:200px;display:none;margin:10px auto}
+.contact{text-align:center;background:#252525;padding:25px}
+footer{text-align:center;background:#e50914;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏍️ UBAID BIKE SPARE PARTS</h1>
+<p>70cc | 125cc | 150cc | Scooty</p>
+<p>All Bike Parts Available</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#parts">Parts</a>
+<a href="#sale">Sell Bike</a>
+<a href="#purchase">Buy Bike</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Welcome To Ubaid Bike Shop</h2>
+<p>New & Used Bike Spare Parts</p>
+<p>Best Service | Easy WhatsApp Orders</p>
+<a class="btn green" href="https://wa.me/923119299195">WhatsApp Contact</a>
+</div>
+
+<section id="parts">
+<h2 class="title">🏍️ Bike Categories</h2>
+
+<div class="categories">
+<div class="category" onclick="showCategory('70')">
+<div class="pic">🏍️</div><h3>Honda 70</h3>
+</div>
+<div class="category" onclick="showCategory('125')">
+<div class="pic">🏍️</div><h3>Honda 125</h3>
+</div>
+<div class="category" onclick="showCategory('150')">
+<div class="pic">🏍️</div><h3>150cc Bikes</h3>
+</div>
+<div class="category" onclick="showCategory('Scooty')">
+<div class="pic">🛵</div><h3>Scooty</h3>
+</div>
+</div>
+
+<h2 class="title">Our Spare Parts</h2>
+<input class="search" id="search" placeholder="Search Parts..." oninput="renderProducts()">
+<div class="products" id="productList"></div>
+</section>
+
+<section id="sale">
+<h2 class="title">🏍️ Sell Your Bike</h2>
+<div class="form">
+<input id="sellerName" placeholder="Your Name">
+<input id="sellerPhone" placeholder="Your Mobile Number">
+<input id="bikeName" placeholder="Bike Name">
+<input id="bikeModel" placeholder="Model / Year">
+<input id="bikePrice" type="number" placeholder="Price Rs.">
+<label>Upload Bike Photo:</label>
+<input id="bikePhoto" type="file" accept="image/*" onchange="previewImage(this)">
+<img id="preview" class="preview">
+<textarea id="bikeDetails" placeholder="Bike Details"></textarea>
+<button class="btn green" onclick="sellBike()">Send Sale Request</button>
+</div>
+</section>
+
+<section id="purchase">
+<h2 class="title">🛒 Buy A Bike</h2>
+<div class="form">
+<input id="buyerName" placeholder="Your Name">
+<input id="buyerPhone" placeholder="Mobile Number">
+<select id="wantedBike">
+<option value="">Select Bike</option>
+<option>Honda 70</option>
+<option>Honda 125</option>
+<option>150cc Bike</option>
+<option>Scooty</option>
+<option>Other Bike</option>
+</select>
+<input id="budget" type="number" placeholder="Your Budget Rs.">
+<textarea id="buyerDetails" placeholder="Bike Details"></textarea>
+<button class="btn green" onclick="buyBike()">Send Purchase Request</button>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2 class="title">Contact Ubaid</h2>
+<p>📞 03119299195</p>
+<a class="btn green" href="https://wa.me/923119299195">WhatsApp Order Now</a>
+</section>
+
+<footer>
+<h3>UBAID BIKE SPARE PARTS</h3>
+<p>70 | 125 | 150 | Scooty</p>
+<p>Thank You For Visiting!</p>
+</footer>
+
+<script>
+const products=[
+["70","Engine Parts","⚙️"],
+["70","Tyres & Tubes","🛞"],
+["70","Battery","🔋"],
+["70","Chain Set","🔗"],
+["70","Headlight","💡"],
+["70","Silencer","🔧"],
+["70","Seat","🪑"],
+["70","Brake Parts","⚙️"],
+["125","Engine Parts","⚙️"],
+["125","Clutch Parts","🔧"],
+["125","Tyres & Tubes","🛞"],
+["125","Battery","🔋"],
+["125","Chain Set","🔗"],
+["125","Headlight","💡"],
+["125","Silencer","🔧"],
+["125","Shocks","⚙️"],
+["150","Engine Parts","⚙️"],
+["150","Tyres & Tubes","🛞"],
+["150","Battery","🔋"],
+["150","Brake Parts","🔧"],
+["150","Lights","💡"],
+["150","Clutch Parts","⚙️"],
+["Scooty","Engine Parts","⚙️"],
+["Scooty","Battery","🔋"],
+["Scooty","Tyres","🛞"],
+["Scooty","Belt & Clutch","🔗"],
+["Scooty","Lights","💡"],
+["Scooty","Brake Parts","🔧"],
+["Scooty","Body Parts","🛵"]
+];
+
+let currentCategory="All";
+
+function renderProducts(){
+let search=document.getElementById("search").value.toLowerCase();
+let list=document.getElementById("productList");
+list.innerHTML="";
+products.forEach(p=>{
+if((currentCategory==="All"||p[0]===currentCategory)&&
+(p[1].toLowerCase().includes(search)||p[0].toLowerCase().includes(search))){
+list.innerHTML+=`
+<div class="card">
+<div class="pic">${p[2]}</div>
+<h3>${p[0]} - ${p[1]}</h3>
+<p class="price">Price: WhatsApp se maloom karein</p>
+<button class="btn" onclick="order('${p[0]} ${p[1]}')">Order Now</button>
+</div>`;
+}
+});
+}
+
+function showCategory(cat){
+currentCategory=cat;
+document.getElementById("search").value="";
+renderProducts();
+document.getElementById("productList").scrollIntoView();
+}
+
+function order(item){
+let msg="Assalam o Alaikum, mujhe "+item+" ki price aur availability maloom karni hai.";
+window.open("https://wa.me/923119299195?text="+encodeURIComponent(msg),"_blank");
+}
+
+function previewImage(input){
+let img=document.getElementById("preview");
+if(input.files&&input.files[0]){
+img.src=URL.createObjectURL(input.files[0]);
+img.style.display="block";
+}
+}
+
+function sellBike(){
+let name=document.getElementById("sellerName").value;
+let phone=document.getElementById("sellerPhone").value;
+let bike=document.getElementById("bikeName").value;
+let model=document.getElementById("bikeModel").value;
+let price=document.getElementById("bikePrice").value;
+let details=document.getElementById("bikeDetails").value;
+let photo=document.getElementById("bikePhoto").files[0];
+
+if(!name||!phone||!bike||!model||!price||!photo){
+alert("Please fill all details and upload bike photo.");
+return;
+}
+let msg="BIKE FOR SALE\nName: "+name+"\nPhone: "+phone+
+"\nBike: "+bike+"\nModel: "+model+"\nPrice: Rs."+price+
+"\nDetails: "+details+"\nBike photo will be attached separately.";
+window.open("https://wa.me/923119299195?text="+encodeURIComponent(msg),"_blank");
+alert("WhatsApp open ho gaya. Ab bike photo attach karke send karein.");
+}
+
+function buyBike(){
+let name=document.getElementById("buyerName").value;
+let phone=document.getElementById("buyerPhone").value;
+let bike=document.getElementById("wantedBike").value;
+let budget=document.getElementById("budget").value;
+let details=document.getElementById("buyerDetails").value;
+
+if(!name||!phone||!bike||!budget){
+alert("Please fill all required details.");
+return;
+}
+let msg="BIKE PURCHASE REQUEST\nName: "+name+
+"\nPhone: "+phone+"\nWanted Bike: "+bike+
+"\nBudget: Rs."+budget+"\nDetails: "+details;
+window.open("https://wa.me/923119299195?text="+encodeURIComponent(msg),"_blank");
+}
+
+renderProducts();
+</script>
+</body>
+</html>
